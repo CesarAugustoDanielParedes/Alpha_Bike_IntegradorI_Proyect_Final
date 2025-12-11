@@ -1,56 +1,107 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Crear Producto | AlphaBike Admin</title>
+    <title th:text="${producto.id == null} ? 'Crear Producto | AlphaBike Admin' : 'Editar Producto | AlphaBike Admin'">
+    </title>
     <link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
+
 <body>
-    <div class="container">
-        <h2 th:text="${producto.id == null} ? 'Crear Nuevo Producto' : 'Editar Producto ' + ${producto.nombre}"></h2>
+    <div class="form-wrapper fade-in">
 
-        <form th:action="@{/admin/productos/save}" method="post" th:object="${producto}" enctype="multipart/form-data">
+        <div class="form-card">
+            <h2 class="form-title"
+                th:text="${producto.id == null} ? 'Crear Nuevo Producto' : 'Editar Producto: ' + ${producto.nombre}">
+            </h2>
 
-            <input type="hidden" th:field="*{id}">
+            <form th:action="@{/admin/productos/save}" method="post" th:object="${producto}"
+                enctype="multipart/form-data">
 
-            <label for="nombre">Nombre:</label>
-            <input type="text" id="nombre" th:field="*{nombre}" required>
+                <input type="hidden" th:field="*{id}">
 
-            <label for="descripcion">Descripción:</label>
-            <textarea id="descripcion" th:field="*{descripcion}" required></textarea>
+                <!-- Nombre -->
+                <div class="form-group">
+                    <label>Nombre del Producto</label>
+                    <input type="text" th:field="*{nombre}" required>
+                </div>
 
-            <label for="precio">Precio:</label>
-            <input type="number" id="precio" th:field="*{precio}" step="0.01" required>
-            
-            <label for="stock">Stock:</label>
-            <input type="number" id="stock" th:field="*{stock}" required>
-            
-            <label for="imagen">Imagen:</label>
-            <input type="file" id="imagen" name="file" accept="image/*" th:value="*{imagen}" >
-            
-            <label for="marca">Marca:</label>
-            <select id="marca" th:field="*{marca}" required>
-                <option value="">Seleccione una Marca</option> 
-                <option th:each="marcaItem : ${marcas}" 
-                        th:value="${marcaItem.id}" 
-                        th:text="${marcaItem.nombre}">
-                    Marca Ejemplo
-                </option>
-            </select>
+                <!-- Descripción -->
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea th:field="*{descripcion}" rows="4" required></textarea>
+                </div>
 
-            <label for="categoria">Categoría:</label>
-            <select id="categoria" th:field="*{categoria}" required>
-                <option value="">Seleccione una Categoría</option>
-                <option th:each="categoriaItem : ${categorias}" 
-                        th:value="${categoriaItem.id}" 
-                        th:text="${categoriaItem.nombre}">
-                    Categoría Ejemplo
-                </option>
-            </select>
-            
-            <button type="submit">Guardar Producto</button>
-            <a th:href="@{/admin/productos}">Cancelar</a>
-        </form>
+                <!-- Precio y Stock en dos columnas -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Precio</label>
+                        <input type="number" th:field="*{precio}" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Stock</label>
+                        <input type="number" th:field="*{stock}" required>
+                    </div>
+                </div>
+
+                <!-- Imagen -->
+                <div class="form-group">
+                    <label>Imagen del Producto</label>
+                    <input type="file" name="file" accept="image/*" onchange="previewImg(this)">
+                    <div class="img-preview">
+                        <img id="preview" th:if="${producto.imagen != null}"
+                            th:src="@{'/uploads/' + ${producto.imagen}}" alt="Vista previa">
+                    </div>
+                </div>
+
+                <!-- Marca -->
+                <div class="form-group">
+                    <label>Marca</label>
+                    <select th:field="*{marca}" required>
+                        <option value="">Seleccione una Marca</option>
+                        <option th:each="m : ${marcas}" th:value="${m.id}" th:text="${m.nombre}">
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Categoría -->
+                <div class="form-group">
+                    <label>Categoría</label>
+                    <select th:field="*{categoria}" required>
+                        <option value="">Seleccione una Categoría</option>
+                        <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}">
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Botones -->
+                <div class="form-buttons">
+                    <button type="submit" class="btn-save">Guardar Producto</button>
+                    <a th:href="@{/admin/productos}" class="btn-cancel">Cancelar</a>
+                </div>
+
+            </form>
+        </div>
+
     </div>
+
+    <script>
+        // Vista previa de imagen
+        function previewImg(input) {
+            const preview = document.getElementById("preview");
+
+            if (!preview) return;
+
+            const file = input.files[0];
+            if (file) {
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = "block";
+            }
+        }
+    </script>
+
 </body>
+
 </html>

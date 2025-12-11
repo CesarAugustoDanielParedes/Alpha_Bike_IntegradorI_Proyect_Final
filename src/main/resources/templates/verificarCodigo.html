@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Cuenta</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            width: 420px;
+            padding: 35px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            font-size: 26px;
+            font-weight: bold;
+            color: #002b5b;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background-color: #c62828;
+            margin-bottom: 25px;
+        }
+
+        label {
+            float: left;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #003b73;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #002b5b;
+        }
+
+        a {
+            display: block;
+            margin-top: 18px;
+            color: #003b73;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .info {
+            font-size: 14px;
+            color: #444;
+            margin-bottom: 20px;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Verificar tu Cuenta</h2>
+    <hr>
+
+    <p class="info">
+        Ingresa el código que enviamos a tu correo electrónico.
+    </p>
+
+    <form action="/auth/verificar-codigo" method="post">
+
+        <label for="codigo">Código de Verificación:</label>
+        <input type="text" id="codigo" name="codigo" placeholder="Ingresa el código aquí" required>
+
+        <button type="submit">Verificar Cuenta</button>
+    </form>
+
+    <a href="/auth/reenviar-codigo">¿No recibiste el código? Reenviar</a>
+    <a href="/login">Volver al Login</a>
+
+</div>
+
+</body>
+</html>
+>

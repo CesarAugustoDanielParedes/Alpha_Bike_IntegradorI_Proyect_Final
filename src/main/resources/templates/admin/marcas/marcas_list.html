@@ -1,26 +1,31 @@
-<div th:fragment="content">
-    <h2 th:text="${pageTitle}">Gestión de Marcas</h2>
-    <div style="margin-bottom: 20px;">
-        <a th:href="@{/admin/marcas/new}" class="btn-activate" style="text-decoration: none;">+ Añadir Nueva Marca</a>
+<div th:fragment="content" class="admin-section">
+    <div class="header-row">
+        <h2 th:text="${pageTitle}">Gestión de Marcas</h2>
+        <a th:href="@{/admin/marcas/new}" class="btn-primary">+ Añadir Nueva Marca</a>
     </div>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="marca : ${marcas}">
-                <td th:text="${marca.id}"></td>
-                <td th:text="${marca.nombre}"></td>
-                <td class="action-buttons">
-                    <a th:href="@{/admin/marcas/edit/{id}(id=${marca.id})}" class="btn-edit">Editar</a>
-                    <a th:href="@{/admin/marcas/delete/{id}(id=${marca.id})}" class="btn-delete">Eliminar</a>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="card">
+        <table class="table table-custom">
+            <table class="table-custom">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+                    <tr th:each="marca : ${marcas}">
+                        <td th:text="${marca.id}"></td>
+                        <td th:text="${marca.nombre}"></td>
+                        <td class="action-buttons">
+                            <a th:href="@{/admin/marcas/edit/{id}(id=${marca.id})}" class="btn-edit">Editar</a>
+                            <a th:href="@{/admin/marcas/delete/{id}(id=${marca.id})}" class="btn-delete">Eliminar</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+    </div>
 </div>

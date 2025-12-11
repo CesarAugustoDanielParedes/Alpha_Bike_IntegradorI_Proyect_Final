@@ -3,7 +3,8 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f4f7f6; /* Fondo suave */
+    background-color: #f4f7f6;
+    /* Fondo suave */
 }
 
 /* Contenedor principal (Sidebar + Main Content) */
@@ -15,7 +16,8 @@ body {
 /* 1. BARRA LATERAL (SIDEBAR) */
 .sidebar {
     width: 250px;
-    background-color: #0a1a2f; /* Azul oscuro corporativo */
+    background-color: #0a1a2f;
+    /* Azul oscuro corporativo */
     color: #fff;
     padding: 20px 0;
     display: flex;
@@ -32,7 +34,8 @@ body {
 .logo-admin img {
     width: 60px;
     height: auto;
-    filter: brightness(0) invert(1); /* Hace que el logo se vea blanco */
+    filter: brightness(0) invert(1);
+    /* Hace que el logo se vea blanco */
 }
 
 .logo-admin h3 {
@@ -56,9 +59,11 @@ body {
 
 .menu-item:hover,
 .menu-item.active {
-    background-color: #003366; /* Azul más claro */
+    background-color: #003366;
+    /* Azul más claro */
     color: #fff;
-    border-left: 5px solid #f44336; /* Línea de enfoque (Rojo) */
+    border-left: 5px solid #f44336;
+    /* Línea de enfoque (Rojo) */
     padding-left: 15px;
 }
 
@@ -78,7 +83,8 @@ body {
     display: block;
     width: 100%;
     padding: 10px;
-    background-color: #f44336; /* Rojo para acción de peligro */
+    background-color: #f44336;
+    /* Rojo para acción de peligro */
     color: white;
     text-align: center;
     text-decoration: none;
@@ -131,7 +137,8 @@ body {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-.content-area th, .content-area td {
+.content-area th,
+.content-area td {
     border: 1px solid #ddd;
     padding: 12px;
     text-align: left;
@@ -139,7 +146,8 @@ body {
 }
 
 .content-area th {
-    background-color: #003366; /* Azul Oscuro */
+    background-color: #003366;
+    /* Azul Oscuro */
     color: white;
     text-transform: uppercase;
 }
@@ -149,7 +157,8 @@ body {
 }
 
 /* --- Estilos para Botones de Acción (CRUD) --- */
-.action-buttons button, .btn-activate {
+.action-buttons button,
+.btn-activate {
     padding: 8px 12px;
     margin-right: 5px;
     border: none;
@@ -157,13 +166,29 @@ body {
     cursor: pointer;
     font-size: 0.85em;
     font-weight: bold;
-    text-decoration: none; /* Asegura que los <a> se vean como botones */
+    text-decoration: none;
+    /* Asegura que los <a> se vean como botones */
     transition: background 0.2s;
 }
 
-.btn-edit { background-color: #007bff; color: white; } /* Azul */
-.btn-delete { background-color: #dc3545; color: white; } /* Rojo */
-.btn-activate { background-color: #28a745; color: white; } /* Verde para Agregar/Activar */
+.btn-edit {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Azul */
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Rojo */
+.btn-activate {
+    background-color: #28a745;
+    color: white;
+}
+
+/* Verde para Agregar/Activar */
 
 /* --- Estilos para el Buscador y Formulario --- */
 .search-bar {
@@ -178,7 +203,8 @@ body {
     border-radius: 5px;
     flex-grow: 1;
 }
-.product-form input[type="text"], 
+
+.product-form input[type="text"],
 .product-form input[type="number"],
 .product-form textarea,
 .product-form select {
@@ -202,30 +228,37 @@ body {
         width: 80px;
         padding: 10px 0;
     }
+
     .sidebar h3,
     .sidebar p,
-    .logo-admin img { /* Oculta el texto y el logo en móvil para ahorrar espacio */
-        display: none; 
+    .logo-admin img {
+        /* Oculta el texto y el logo en móvil para ahorrar espacio */
+        display: none;
     }
+
     .menu-item {
         text-align: center;
         padding: 15px 5px;
         font-size: 0.8rem;
     }
+
     .menu-item:hover,
     .menu-item.active {
         border-left: none;
         border-bottom: 3px solid #f44336;
         padding-left: 5px;
     }
+
     .topbar {
         text-align: center;
     }
+
     .content-area table {
         display: block;
         overflow-x: auto;
     }
 }
+
 /* --- Estilos para la Tarjeta de Registro y Login --- */
 
 /* Estilo para el contenedor general del formulario */
@@ -236,9 +269,11 @@ body {
 }
 
 .container h2 {
-    color: #0a1a2f; /* Azul oscuro */
+    color: #0a1a2f;
+    /* Azul oscuro */
     margin-bottom: 25px;
-    border-bottom: 2px solid #f44336; /* Línea de enfoque roja */
+    border-bottom: 2px solid #f44336;
+    /* Línea de enfoque roja */
     padding-bottom: 10px;
     text-align: center;
 }
@@ -265,7 +300,8 @@ body {
 }
 
 .container input:focus {
-    border-color: #003366; /* Azul de enfoque */
+    border-color: #003366;
+    /* Azul de enfoque */
     outline: none;
 }
 
@@ -275,7 +311,8 @@ body {
     width: 100%;
     padding: 12px;
     margin-top: 30px;
-    background-color: #28a745; /* Verde para acción de "Crear" */
+    background-color: #28a745;
+    /* Verde para acción de "Crear" */
     color: white;
     border: none;
     border-radius: 5px;
@@ -313,11 +350,915 @@ body {
 
 /* Estilos para enlaces de navegación */
 .container p a {
-    color: #007bff; /* Azul estándar para links */
+    color: #007bff;
+    /* Azul estándar para links */
     text-decoration: none;
 }
 
 .container p a:hover {
     text-decoration: underline;
     color: #0056b3;
+}
+
+/* --- TARJETAS DEL DASHBOARD --- */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+    animation: fadeIn 0.7s ease;
+}
+
+.dash-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.25s ease;
+    border-left: 5px solid #003366;
+    /* tu azul corporativo */
+}
+
+.dash-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Iconos */
+.dash-icon {
+    font-size: 2.6rem;
+    padding: 18px;
+    border-radius: 12px;
+    background: #eef2f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+}
+
+.dash-icon.pedidos {
+    background: #ffe6e6;
+}
+
+.dash-icon.productos {
+    background: #e6f3ff;
+}
+
+.dash-icon.clientes {
+    background: #e9ffe6;
+}
+
+/* Información dentro de la tarjeta */
+.dash-info h3 {
+    margin: 0;
+    color: #003366;
+    font-size: 1.2rem;
+}
+
+.dash-info p {
+    margin: 4px 0 10px;
+    color: #555;
+}
+
+.dash-info a {
+    color: #f44336;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dash-info a:hover {
+    text-decoration: underline;
+}
+
+/* Animación suave */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- FORMULARIO DE PRODUCTO (DISEÑO PREMIUM) --- */
+
+.form-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 600px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    animation: fadeIn 0.6s ease;
+}
+
+.form-title {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+    color: #0a1a2f;
+    border-bottom: 3px solid #f44336;
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: #0a1a2f;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #bbb;
+    font-size: 1rem;
+    transition: all 0.25s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #003366;
+    box-shadow: 0 0 6px rgba(0, 51, 102, 0.3);
+}
+
+/* 2 columnas */
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+/* Imagen */
+.img-preview {
+    margin-top: 10px;
+}
+
+.img-preview img {
+    width: 120px;
+    border-radius: 8px;
+    margin-top: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Botones */
+.form-buttons {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+}
+
+.btn-save {
+    flex: 1;
+    padding: 12px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-save:hover {
+    background: #1d7c32;
+    transform: translateY(-2px);
+}
+
+.btn-cancel {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    background: #dc3545;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.btn-cancel:hover {
+    background: #b12533;
+    transform: translateY(-2px);
+}
+
+/* Animación */
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---- HEADER DE SECCIÓN ---- */
+.section-header {
+    margin-bottom: 25px;
+}
+
+.title-page {
+    margin: 0;
+    color: #0a1a2f;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.subtitle {
+    margin: 5px 0 15px;
+    color: #555;
+}
+
+.export-btn {
+    float: right;
+    margin-top: -40px;
+    background-color: #28a745 !important;
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 10px 15px;
+}
+
+.export-btn:hover {
+    background-color: #1e873a !important;
+}
+
+/* ---- TARJETA ---- */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+}
+
+/* ---- TABLA ESTÉTICA ---- */
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.styled-table th {
+    background: #003366;
+    color: white;
+    padding: 12px;
+}
+
+.styled-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.styled-table tr:hover {
+    background: #f5f8fa;
+}
+
+/* ---- BADGES DE ESTADO ---- */
+.estado-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.estado-pendiente {
+    background-color: #ff9800;
+}
+
+.estado-enviado {
+    background-color: #007bff;
+}
+
+.estado-completado {
+    background-color: #28a745;
+}
+
+.estado-cancelado {
+    background-color: #d32f2f;
+}
+
+.admin-section {
+    padding: 25px;
+}
+
+.header-section .title {
+    font-size: 28px;
+    margin-bottom: 5px;
+    color: #1a1a1a;
+}
+
+.header-section .subtitle {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+}
+
+.admin-table th {
+    background: #222;
+    color: white;
+    padding: 12px 10px;
+    text-align: left;
+}
+
+.admin-table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-table tr:hover {
+    background: #f7f7f7;
+}
+
+.actions a {
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    margin-right: 6px;
+}
+
+.btn-edit {
+    background: #007bff;
+}
+
+.btn-delete {
+    background: #dc3545;
+}
+
+/* --- Encabezado con botón a la derecha --- */
+.header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* --- Descripción --- */
+.description {
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+/* --- Botón "Nuevo Banner" --- */
+.btn-agregar {
+    background: #28a745;
+    padding: 10px 18px;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-agregar:hover {
+    background: #218838;
+}
+
+/* --- Tabla estilizada --- */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff10;
+    backdrop-filter: blur(4px);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.styled-table th {
+    background: #222831;
+    padding: 12px;
+    color: #eee;
+}
+
+.styled-table td {
+    padding: 12px;
+    border-bottom: 1px solid #444;
+    color: #030303;
+}
+
+/* Imagen de banner */
+.banner-img {
+    width: 120px;
+    border-radius: 6px;
+    border: 1px solid #555;
+}
+
+/* Badges */
+.badge-active {
+    background: #28a745;
+    padding: 5px 10px;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.badge-inactive {
+    background: #6c757d;
+    padding: 5px 10px;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* Acciones */
+.td-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-edit,
+.btn-delete {
+    padding: 7px 12px;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.btn-edit {
+    background: #007bff;
+}
+
+.btn-edit:hover {
+    background: #0c0d0e;
+}
+
+.btn-delete {
+    background: #dc3545;
+}
+
+.btn-delete:hover {
+    background: #b02a37;
+}
+
+/* --- CONTENEDOR GENERAL --- */
+.admin-section {
+    animation: fadeIn 0.4s ease-in-out;
+    padding: 10px;
+}
+
+/* Animación suave */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- HEADER (Título + Botón) --- */
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.header-row h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2c3e50;
+    /* Negro elegante */
+}
+
+/* --- CARD --- */
+.card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e6e6e6;
+}
+
+/* --- TABLA --- */
+.table-custom {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.table-custom thead {
+    background: #f3f3f3;
+    /* Más contraste */
+}
+
+.table-custom th {
+    padding: 14px;
+    text-align: left;
+    color: #e9e6e6;
+    /* Negro elegante */
+    font-weight: 700;
+    /* Más marcado para mayor visibilidad */
+    border-bottom: 2px solid #dcdcdc;
+}
+
+.table-custom td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #ededed;
+    color: #2d3436;
+}
+
+/* Hover filas */
+.table-custom tbody tr:hover {
+    background: #f7fafc;
+}
+
+/* --- BOTONES --- */
+.btn-primary {
+    background: #2c3e50;
+    /* Negro elegante */
+    color: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 15px;
+    text-decoration: none;
+    transition: 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:hover {
+    background: #1f2a35;
+    /* Un pelín más oscuro */
+}
+
+/* Botones acciones */
+.action-buttons a {
+    padding: 7px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin: 0 4px;
+    transition: 0.2s;
+}
+
+.btn-edit {
+    background: #f1c40f;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #d4aa0d;
+}
+
+.btn-delete {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #c0392b;
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.edit-container {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e6e6e6;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    animation: fadeIn 0.4s ease;
+}
+
+/* Animación suave */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- TÍTULO --- */
+.edit-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2c3e50; /* Negro elegante */
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* --- FORMULARIO --- */
+.edit-form label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.edit-form input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: border-color 0.25s ease;
+}
+
+.edit-form input[type="text"]:focus {
+    border-color: #4b4b4b; /* Negro más fuerte */
+    outline: none;
+}
+
+/* --- FILA DE BOTONES --- */
+.btn-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* BOTÓN GUARDAR */
+.btn-save {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+    flex: 1;
+}
+
+.btn-save:hover {
+    background: #1f8b4e;
+}
+
+/* BOTÓN CANCELAR */
+.btn-cancel {
+    background: #bdc3c7;
+    color: #2c3e50;
+    text-decoration: none;
+    padding: 12px 20px;
+    font-size: 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.2s;
+    flex: 1;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-cancel:hover {
+    background: #aeb4b8;
+}
+
+/* --- FORMULARIOS --- */
+
+.form-card {
+    max-width: 500px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    border: 1px solid #e8e8e8;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.form-title {
+    margin-bottom: 18px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #2c3e50;
+    text-align: center;
+}
+
+form label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+    color: #34495e;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="file"],
+form select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+    transition: border-color 0.2s ease;
+}
+
+form input:hover,
+form input:focus,
+form select:hover,
+form select:focus {
+    border-color: #2980b9;
+}
+
+.form-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+/* Botón cancelar */
+.btn-secondary {
+    background: #bdc3c7;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #a5acb1;
+}
+
+/* ===================================
+   LOGIN STYLES — AlphaBike Dark Mode
+   =================================== */
+
+.login-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+
+    /* Imagen compatible con Spring Boot */
+    background: url("/images/accesorios4.jpg") no-repeat center center/cover;
+}
+
+/* Overlay oscuro */
+.login-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(2px);
+}
+
+/* Card del login en estilo negro */
+.login-card {
+    position: relative;
+    z-index: 2;
+
+    background: #0d0d0d;
+    border: 1px solid #b30000;
+    padding: 40px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    color: white;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    animation: fadeIn 0.7s ease-out;
+}
+
+/* Animación */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Título */
+.login-card h2 {
+    color: white;
+    font-size: 1.6rem;
+
+    border-bottom: 2px solid #b30000;
+    padding-bottom: 12px;
+    margin-bottom: 30px;
+}
+
+/* Labels */
+.login-card label {
+    display: block;
+    text-align: left;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: white;
+}
+
+/* Inputs estilo dark */
+.login-card input[type="email"],
+.login-card input[type="password"] {
+    width: 100%;
+    padding: 12px;
+
+    background: #1a1a1a;
+    color: white;
+    border: 1px solid #b30000;
+    border-radius: 6px;
+
+    font-size: 1rem;
+    outline: none;
+}
+
+.login-card input:focus {
+    border-color: white;
+}
+
+/* BOTÓN LOGIN */
+.btn-login {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+
+    background-color: #b30000;
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: 0.3s ease-in-out;
+}
+
+.btn-login:hover {
+    background-color: #e60000;
+}
+
+/* Mensajes */
+.error-message {
+    color: #ff4a4a;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.success-message {
+    color: #30ff6b;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Enlaces */
+.link-register {
+    display: block;
+    margin-top: 18px;
+    
+    color: #b30000;
+    font-weight: bold;
+    text-decoration: underline;
+    transition: 0.2s;
+}
+
+.link-register:hover {
+    color: #ff1a1a;
 }

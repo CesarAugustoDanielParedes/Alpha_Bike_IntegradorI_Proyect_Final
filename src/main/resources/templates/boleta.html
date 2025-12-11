@@ -1,58 +1,245 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title th:text="'Boleta No. ' + ${pedido.numero} + ' | AlphaBike'"></title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: url('/media/accesorios1.jpg') no-repeat center center/cover;
+            background-attachment: fixed;
+            color: #fff;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(3px);
+            z-index: -1;
+        }
+
+
+        /* --- DISEÑO ESPECÍFICO PARA LA BOLETA DE VENTA --- */
+        .boleta-container {
+            background: black;
+            border: 2px solid #d32f2f;
+            /* 🔴 borde rojo */
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.25);
+            max-width: 750px;
+            margin: 120px auto 60px auto;
+            color: #fcfcfc;
+        }
+
+
+        /* Encabezado de la Boleta (Logo/Título) */
+        .boleta-header {
+            background-color: black;
+            color: #fff;
+            padding: 18px 22px;
+            border-radius: 8px 8px 0 0;
+            margin: -30px -30px 25px -30px;
+            text-align: center;
+            border-bottom: 3px solid #d32f2f;
+            /* 🔴 Línea roja elegante */
+        }
+
+
+        .boleta-header h3 {
+            color: #f8f9fa;
+            margin-top: 0;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .boleta-header p {
+            font-size: 0.9rem;
+            margin: 5px 0 0;
+        }
+
+        /* Sección de títulos */
+        .boleta-container h2 {
+            color: #d32f2f;
+            /* Rojo de acción */
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 25px;
+            padding-top: 10px;
+        }
+
+        .boleta-container h3 {
+            color: #0a1a2f;
+            border-bottom: 2px solid #d32f2f;
+            padding-bottom: 5px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        /* Datos del Cliente y Factura */
+        .boleta-container p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+
+        /* Tabla de Detalles de Compra */
+        .boleta-container .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .boleta-container .table thead tr {
+            background-color: #f8f9fa;
+            border-bottom: 2px solid #d32f2f;
+        }
+
+        .boleta-container .table th,
+        .boleta-container .table td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #d32f2f33;
+            font-size: 0.95rem;
+        }
+
+        .boleta-container .table tfoot td {
+            border-top: 3px solid #d32f2f;
+            /* Línea gruesa para el total */
+            font-size: 1.1rem;
+            padding-top: 15px;
+            padding-bottom: 0;
+        }
+
+        .boleta-container .table tfoot td:last-child {
+            font-weight: bold;
+            color: #d32f2f;
+            /* Rojo para el Total Final */
+        }
+
+        /* Alerta de confirmación */
+        .alert-info {
+            background-color: black;
+            /* Azul claro para info */
+            border: 1px solid #d32f2f;
+            color: #d32f2f;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 30px;
+            font-size: 0.95rem;
+        }
+
+        /* Botón/Link para Volver a Inicio */
+        .boleta-container .btn-volver {
+            display: block;
+            width: 250px;
+            text-align: center;
+            padding: 10px 20px;
+            margin: 30px auto 0;
+            background-color: #d32f2f;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .boleta-container .btn-volver:hover {
+            background-color: #e63946;
+            transform: translateY(-2px);
+        }
+
+        .boleta-container {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
 </head>
-<body>
-    <div class="container" style="max-width: 700px; margin-top: 30px;">
-        <h2>🛒 ¡Gracias por tu compra en AlphaBike!</h2>
-        
+
+<body th:style="'background: url(' + @{/images/media/accesorios1.jpg} + ') no-repeat center center/cover;'"
+    style="position: relative; min-height: 100vh; background-attachment: fixed;">
+
+    <div style="
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(2px);
+    z-index: 0;
+"></div>
+    <div class="boleta-container">
         <div class="boleta-header">
-            <h3>BOLETA DE VENTA</h3>
-            <p><strong>No. de Boleta:</strong> <span th:text="${pedido.numero}"></span></p>
-            <p><strong>Fecha:</strong> <span th:text="${#temporals.format(pedido.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></span></p>
+            <h3 style="color: white;">BOLETA DE VENTA</h3>
         </div>
-        
+
+        <h2>🛒 ¡Gracias por tu compra en AlphaBike!</h2>
+
+        <div style="border: 1px solid #d32f2f; padding: 15px; border-radius: 6px; background-color: gray;">
+            <p style="margin-bottom: 15px;"><strong>No. de Boleta:</strong> <span th:text="${pedido.numero}"></span></p>
+            <p>
+                <strong>Fecha:</strong> <span
+                    th:text="${#temporals.format(pedido.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></span>
+            </p>
+        </div>
+
         <hr>
-        
-        <h3>Datos del Cliente</h3>
-        <p><strong>Nombre:</strong> <span th:text="${pedido.cliente.nombre} + ' ' + ${pedido.cliente.apellido}"></span></p>
-        <p><strong>Email:</strong> <span th:text="${pedido.cliente.email}"></span></p>
-        <p><strong>Dirección de Envío:</strong> <span th:text="${pedido.cliente.direccion}"></span></p>
-        
-        <h3>Detalles de la Compra</h3>
+
+        <h3 style="color: white;">Datos del Cliente</h3>
+        <p>
+            <strong>Nombre:</strong> <span th:text="${pedido.cliente.nombre} + ' ' + ${pedido.cliente.apellido}"></span>
+        </p>
+        <p>
+            <strong>Email:</strong> <span th:text="${pedido.cliente.email}"></span>
+        </p>
+        <p>
+            <strong>Dirección de Envío:</strong> <span th:text="${pedido.cliente.direccion}"></span>
+        </p>
+
+        <h3 style="color: white;">Detalles de la Compra</h3>
         <table class="table">
             <thead>
                 <tr>
-                    <th>Producto</th>
-                    <th>Cantidad</th>
-                    <th>Precio Unitario</th>
-                    <th>Subtotal</th>
+                    <th style="color: black;">Producto</th>
+                    <th style="width: 100px; text-align: center; color: black;">Cantidad</th>
+                    <th style="width: 150px; text-align: right; color: black;">Precio Unitario</th>
+                    <th style="width: 150px; text-align: right; color: black;">Subtotal</th>
                 </tr>
             </thead>
             <tbody>
                 <tr th:each="detalle : ${pedido.detalles}">
-                    <td th:text="${detalle.nombre}"></td>
-                    <td th:text="${detalle.cantidad}"></td>
-                    <td th:text="${#numbers.formatCurrency(detalle.precio)}"></td>
-                    <td th:text="${#numbers.formatCurrency(detalle.total)}"></td>
+                    <td th:text="${detalle.nombre}">Producto Ejemplo</td>
+                    <td style="text-align: center;" th:text="${detalle.cantidad}">2</td>
+                    <td style="text-align: right;" th:text="${#numbers.formatCurrency(detalle.precio)}">$100.00</td>
+                    <td style="text-align: right;" th:text="${#numbers.formatCurrency(detalle.total)}">$200.00</td>
                 </tr>
             </tbody>
             <tfoot>
                 <tr>
-                    <td colspan="3" style="text-align: right;"><strong>TOTAL FINAL:</strong></td>
-                    <td th:text="${#numbers.formatCurrency(pedido.total)}"></td>
+                    <td colspan="3" style="text-align: right; padding-top: 15px; border: none;"><strong>TOTAL
+                            FINAL:</strong></td>
+                    <td style="text-align: right; border: none;" th:text="${#numbers.formatCurrency(pedido.total)}">
+                        $200.00</td>
                 </tr>
             </tfoot>
         </table>
-        
+
         <div class="alert alert-info">
-            La confirmación y detalles del pedido también han sido enviados a tu correo electrónico.
+            Detalles definidos de tu compra
         </div>
 
-        <a th:href="@{/}">Volver a Inicio</a>
+        <a th:href="@{/}" class="btn-volver">Volver a Inicio</a>
     </div>
 </body>
+
 </html>

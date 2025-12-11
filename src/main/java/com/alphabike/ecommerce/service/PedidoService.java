@@ -17,6 +17,7 @@ import java.util.stream.Collectors;
 public class PedidoService {
 
     private final PedidoRepository pedidoRepository;
+    @SuppressWarnings("unused")
     private final DetallePedidoRepository detallePedidoRepository;
 
     public PedidoService(PedidoRepository pedidoRepository, DetallePedidoRepository detallePedidoRepository) {

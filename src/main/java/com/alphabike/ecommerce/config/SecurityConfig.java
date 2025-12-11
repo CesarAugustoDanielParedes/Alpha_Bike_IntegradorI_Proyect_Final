@@ -46,6 +46,8 @@ public class SecurityConfig {
             
             // 1. Configuración de Autorización (quién puede acceder a dónde)
             .authorizeHttpRequests(authorize -> authorize
+                    // ✔️ HABILITAR ACTUATOR PARA PROMETHEUS (sin login)
+                    .requestMatchers("/actuator/**").permitAll()
                 // RUTAS PÚBLICAS Y ESTÁTICAS (Permitidas a todos)
                 .requestMatchers(
                     // Archivos Estáticos (CSS, JS, Imágenes, Medios)
@@ -53,9 +55,16 @@ public class SecurityConfig {
                     
                     // Rutas Públicas de la Tienda
                     "/", "/productos", "/productos/**", "/contacto", "/login",
-                    
+                    //  RUTAS PARA RECUPERACIÓN DE CONTRASEÑA (DEBEN SER PÚBLICAS)
+                    "/recuperar", "/recuperar/**",
+                    "/verificar-codigo", "/verificar-codigo/**",
+                    "/nueva-contrasena", "/nueva-contrasena/**",
+                    "/verificar-registro", "/verificar-registro/**",
+
+
+                
                     // Rutas de Registro y Carrito (Core E-commerce)
-                    "/registro", "/registro/procesar", "/carrito/**", 
+                     "/registro/**", "/carrito/**", 
                     "/checkout", "/pedidos/boleta/**" 
                 ).permitAll()
                 
@@ -66,13 +75,23 @@ public class SecurityConfig {
                 .anyRequest().authenticated()
             )
             // 2. Configuración del Formulario de Login
-            .formLogin(form -> form
-                .loginPage("/login")
-                .permitAll()
-                // REDIRECCIÓN FINAL: Envía al administrador al panel centralizado
-                .defaultSuccessUrl("/admin/panel", true) 
-                .failureUrl("/login?error=true")
-            )
+.formLogin(form -> form
+    .loginPage("/login")
+    .permitAll()
+    .successHandler((request, response, authentication) -> {
+
+        String role = authentication.getAuthorities()
+                .iterator().next().getAuthority();
+
+        if (role.equals("ROLE_ADMIN")) {
+            response.sendRedirect("/admin/panel");
+        } else {
+            response.sendRedirect("/index"); 
+        }
+    })
+    .failureUrl("/login?error=true")
+)
+
             // 3. Configuración del Logout
             .logout(logout -> logout
                 .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))

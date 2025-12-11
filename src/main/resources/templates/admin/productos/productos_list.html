@@ -1,46 +1,197 @@
 <div th:fragment="content">
-    
-    <div style="display: flex; justify-content: space-between; align-items: center;">
-        <h2 th:text="${pageTitle}">Gestión de Productos</h2> 
-        <a th:href="@{/admin/productos/create}" class="btn-activate" style="text-decoration: none;">+ Añadir Nuevo Producto</a>
+
+    <!-- Encabezado -->
+    <div class="header-row">
+        <h2 th:text="${pageTitle}"></h2>
+        <a th:href="@{/admin/productos/create}" class="btn-primary">➕ Añadir Nuevo Producto</a>
     </div>
 
+    <!-- Barra de búsqueda -->
     <div class="search-bar">
-        <input type="text" placeholder="Buscar producto por nombre o ID...">
-        <button class="btn-search">Buscar</button>
+        <input type="text" placeholder="Buscar producto por nombre o ID..." class="search-input">
+        <button class="btn-primary btn-search">Buscar</button>
     </div>
-    
-    <table class="table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Imagen</th>
-                <th>Nombre</th>
-                <th>Marca</th>
-                <th>Categoría</th>
-                <th>Stock</th>
-                <th>Precio</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="producto : ${productos}">
-                <td th:text="${producto.id}">1</td>
-                <td>
-                    <img th:src="@{/images/productos/{img}(img=${producto.imagen})}" style="width: 50px; height: 50px; object-fit: cover;">
-                </td>
-                <td th:text="${producto.nombre}">Bicicleta Montaña X</td>
-                
-                <td th:text="${producto.marca?.nombre}">Sin Marca</td> 
-                <td th:text="${producto.categoria?.nombre}">Sin Categoría</td>
-                
-                <td th:text="${producto.stock}">10</td>
-                <td th:text="${#numbers.formatCurrency(producto.precio)}">$599.99</td>
-                <td class="action-buttons">
-                    <a th:href="@{/admin/productos/edit/{id}(id=${producto.id})}" class="btn-edit">Editar</a>
-                    <a th:href="@{/admin/productos/delete/{id}(id=${producto.id})}" class="btn-delete">Eliminar</a>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+
+    <!-- Contenedor de la tabla -->
+    <div class="card table-card">
+        <table class="table-productos productos-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Imagen</th>
+                    <th>Nombre</th>
+                    <th>Marca</th>
+                    <th>Categoría</th>
+                    <th>Stock</th>
+                    <th>Precio</th>
+                    <th style="text-align:center;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="producto : ${productos}">
+                    <td th:text="${producto.id}"></td>
+                    <td>
+                        <img th:src="@{/images/productos/{img}(img=${producto.imagen})}" alt="Imagen"
+                            class="producto-img">
+                    </td>
+                    <td th:text="${producto.nombre}"></td>
+                    <td th:text="${producto.marca?.nombre}">Sin Marca</td>
+                    <td th:text="${producto.categoria?.nombre}">Sin Categoría</td>
+                    <td th:text="${producto.stock}"></td>
+                    <td th:text="${#numbers.formatCurrency(producto.precio)}"></td>
+                    <td class="action-buttons" style="text-align:center;">
+                        <a th:href="@{/admin/productos/edit/{id}(id=${producto.id})}" class="btn-edit">Editar</a>
+                        <a th:href="@{/admin/productos/delete/{id}(id=${producto.id})}" class="btn-delete"
+                            onclick="return confirm('¿Seguro que deseas eliminar este producto?');">Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </div>
+
+<style>
+    /* Animaciones */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        animation: fadeIn 0.5s ease;
+    }
+
+    .header-row h2 {
+        margin: 0;
+        color: #000000;
+        /* Encabezado negro */
+    }
+
+    .btn-primary {
+        background: #0d0f11;
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+        background: #1a1c1f;
+    }
+
+    .search-bar {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 20px;
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .search-input {
+        flex: 1;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    .table-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        animation: fadeInUp 0.7s ease;
+    }
+
+    /* Tabla de productos */
+    /* Tabla de productos */
+    .table-productos {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+
+    .table-productos thead {
+        background: #000000;
+        /* Fondo negro cabecera */
+    }
+
+    .table-productos th {
+        color: #ffffff;
+        /* Texto blanco cabecera */
+        font-weight: 600;
+        padding: 12px;
+        border-bottom: 2px solid #e8e8e8;
+        text-align: left;
+    }
+
+    .table-productos td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #f0f0f0;
+        color: #2d3436;
+        /* Texto negro/gris oscuro celdas */
+    }
+
+    .table-productos tbody tr:hover {
+        background: #f9fcff;
+        /* Hover suave */
+    }
+
+
+    .producto-img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
+
+    .action-buttons .btn-edit {
+        background: #f1c40f;
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 5px;
+        text-decoration: none;
+        margin: 0 2px;
+        transition: background 0.2s;
+    }
+
+    .action-buttons .btn-edit:hover {
+        background: #d4aa0d;
+    }
+
+    .action-buttons .btn-delete {
+        background: #e74c3c;
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 5px;
+        text-decoration: none;
+        margin: 0 2px;
+        transition: background 0.2s;
+    }
+
+    .action-buttons .btn-delete:hover {
+        background: #c0392b;
+    }
+</style>

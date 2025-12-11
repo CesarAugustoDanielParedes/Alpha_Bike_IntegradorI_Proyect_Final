@@ -1,0 +1,41 @@
+<div th:fragment="content" class="admin-section">
+
+    <!-- TÍTULO + BOTÓN -->
+    <div class="header-row">
+        <h2 class="page-title">Gestión de Categorías</h2>
+        <a th:href="@{/admin/categorias/create}" class="btn-primary">
+            ➕ Nueva Categoría
+        </a>
+    </div>
+
+    <!-- CARD CONTENEDOR -->
+    <div class="card">
+
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="categoria : ${categorias}">
+                    <td th:text="${categoria.id}"></td>
+                    <td th:text="${categoria.nombre}"></td>
+
+                    <td class="action-buttons text-center">
+                        <a th:href="@{'/admin/categorias/edit/' + ${categoria.id}}" class="btn-edit">Editar</a>
+
+                        <a th:href="@{'/admin/categorias/delete/' + ${categoria.id}}" class="btn-delete"
+                            onclick="return confirm('¿Seguro que deseas eliminar esta categoría?');">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>

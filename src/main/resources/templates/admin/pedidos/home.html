@@ -1,39 +1,61 @@
 <html th:replace="~{fragments/admin_layout :: layout(
-    pageTitle='Gestión de Pedidos',
-    activeMenu='pedidos',
-    contentFragment=~{admin/pedidos/home :: content}
+ pageTitle='Gestión de Pedidos',
+ activeMenu='pedidos',
+ contentFragment=~{admin/pedidos/home :: content}
 )}">
 
 <div th:fragment="content">
-    <h2>Gestión de Pedidos</h2>
-    <p>Listado de todos los pedidos registrados en el sistema.</p>
+   <div class="section-header">
+      <h2 class="title-page">📦 Gestión de Pedidos</h2>
+      <p class="subtitle">Consulta, administra y exporta los pedidos realizados en la tienda.</p>
 
-    <table border="1" cellpadding="8" cellspacing="0">
-        <thead>
+      <a th:href="@{/admin/pedidos/exportar/excel}" class="btn-activate export-btn">
+         📥 Exportar a Excel
+      </a>
+   </div>
+
+   <div class="card">
+      <table class="styled-table">
+         <thead>
             <tr>
-                <th>ID Pedido</th>
-                <th>Cliente</th>
-                <th>Fecha</th>
-                <th>Total</th>
-                <th>Estado</th>
-                <th>Acciones</th>
+               <th>ID Pedido</th>
+               <th>Cliente</th>
+               <th>Fecha</th>
+               <th>Total</th>
+               <th>Estado</th>
+               <th style="text-align:center;">Acciones</th>
             </tr>
-        </thead>
-        <tbody>
+         </thead>
+         <tbody>
             <tr th:each="p : ${pedidos}">
-                <td th:text="${p.id}">1</td>
-                <td th:text="${p.cliente.nombre}">Juan Pérez</td>
-                <td th:text="${#dates.format(p.fecha, 'dd/MM/yyyy')}">12/11/2025</td>
-                <td th:text="${p.total}">250.00</td>
-                <td th:text="${p.estado}">Pendiente</td>
-                <td>
-                    <a th:href="@{/admin/pedidos/detalle/{id}(id=${p.id})}">Ver</a> |
-                    <a th:href="@{/admin/pedidos/delete/{id}(id=${p.id})}"
-                       onclick="return confirm('¿Seguro que deseas eliminar este pedido?')">Eliminar</a>
-                </td>
+               <td th:text="${p.id}"></td>
+               <td th:text="${p.cliente.nombre}"></td>
+               <td th:text="${#temporals.format(p.fechaCreacion, 'dd/MM/yyyy')}"></td>
+               <td th:text="${#numbers.formatCurrency(p.total)}"></td>
+
+               <td>
+                  <span class="estado-badge" th:classappend=" 
+                            (${p.estado} == 'Pendiente') ? 'estado-pendiente' : 
+                            ((${p.estado} == 'Enviado') ? 'estado-enviado' : 
+                            ((${p.estado} == 'Completado') ? 'estado-completado' : 'estado-cancelado'))
+                         " th:text="${p.estado}">
+                  </span>
+               </td>
+
+               <td class="action-buttons" style="text-align:center;">
+                  <a th:href="@{/admin/pedidos/view/{id}(id=${p.id})}" class="btn-edit">
+                     Ver
+                  </a>
+                  <a th:href="@{/admin/pedidos/delete/{id}(id=${p.id})}" class="btn-delete"
+                     onclick="return confirm('¿Seguro que deseas eliminar este pedido?')">
+                     Eliminar
+                  </a>
+               </td>
             </tr>
-        </tbody>
-    </table>
+         </tbody>
+      </table>
+   </div>
+
 </div>
 
 </html>

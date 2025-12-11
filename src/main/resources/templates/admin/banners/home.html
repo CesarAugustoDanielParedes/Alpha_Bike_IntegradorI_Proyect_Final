@@ -1,41 +1,67 @@
 <html th:replace="~{fragments/admin_layout :: layout(
-    pageTitle='Gestión de Banners', 
-    activeMenu='banners', 
+    pageTitle='Gestión de Banners',
+    activeMenu='banners',
     contentFragment=~{admin/banners/home :: content}
 )}">
 
 <div th:fragment="content">
-    <h2>Gestión de Banners</h2>
-    <p>Aquí puedes ver, agregar o eliminar los banners del sitio.</p>
 
-    <a th:href="@{/admin/banners/new}" class="btn-agregar">+ Nuevo Banner</a>
+    <div class="header-actions">
+        <h2>Gestión de Banners</h2>
+        <a th:href="@{/admin/banners/new}" class="btn-agregar">
+            + Nuevo Banner
+        </a>
+    </div>
 
-    <table border="1" cellpadding="8" cellspacing="0">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Título</th>
-                <th>Imagen</th>
-                <th>Activo</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="b : ${banners}">
-                <td th:text="${b.id}">1</td>
-                <td th:text="${b.titulo}">Banner Principal</td>
-                <td>
-                    <img th:src="@{/uploads/banners/{img}(img=${b.imagen})}" alt="Imagen Banner" width="120">
-                </td>
-                <td th:text="${b.activo ? 'Sí' : 'No'}">Sí</td>
-                <td>
-                    <a th:href="@{/admin/banners/edit/{id}(id=${b.id})}">Editar</a> |
-                    <a th:href="@{/admin/banners/delete/{id}(id=${b.id})}"
-                       onclick="return confirm('¿Seguro que deseas eliminar este banner?')">Eliminar</a>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+    <p class="description" style="color: #222;">
+        Administra los banners que aparecen en tu sitio. El orden depende del campo <strong>Orden</strong>.
+    </p>
+
+
+    <div class="table-wrapper">
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Imagen</th>
+                    <th>Ubicación</th>
+                    <th>Orden</th>
+                    <th>Activo</th>
+                    <th style="width: 140px;">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="b : ${banners}">
+                    <td th:text="${b.id}">1</td>
+                    <td th:text="${b.titulo}">Banner Principal</td>
+
+                    <td>
+                        <img th:src="@{/uploads/banners/{img}(img=${b.imagen})}" alt="Imagen Banner" class="banner-img">
+                    </td>
+
+                    <td th:text="${b.ubicacion}">HERO</td>
+                    <td th:text="${b.orden}">1</td>
+                    <td>
+                        <span th:text="${b.activo ? 'Sí' : 'No'}"
+                            th:classappend="${b.activo} ? 'badge-active' : 'badge-inactive'">
+                        </span>
+                    </td>
+
+                    <td class="td-actions">
+                        <a th:href="@{/admin/banners/edit/{id}(id=${b.id})}" class="btn-edit">Editar</a>
+                        <a th:href="@{/admin/banners/delete/{id}(id=${b.id})}" class="btn-delete"
+                            onclick="return confirm('¿Seguro que deseas eliminar este banner y su imagen asociada?')">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+
 </div>
 
 </html>

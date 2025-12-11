@@ -5,36 +5,48 @@
 )}">
 
 <!-- 🔹 Fragmento que será insertado en el layout -->
-<div th:fragment="content">
-    <h2>Gestión de Clientes</h2>
-    <p>Listado de todos los clientes registrados en el sistema.</p>
+<div th:fragment="content" class="admin-section">
 
-    <table border="1" cellpadding="8" cellspacing="0">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Email</th>
-                <th>Teléfono</th>
-                <th>Dirección</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="c : ${clientes}">
-                <td th:text="${c.id}">1</td>
-                <td th:text="${c.nombre}">Juan Pérez</td>
-                <td th:text="${c.email}">juan@mail.com</td>
-                <td th:text="${c.telefono}">999999999</td>
-                <td th:text="${c.direccion}">Av. Lima 123</td>
-                <td>
-                    <a th:href="@{/admin/clientes/edit/{id}(id=${c.id})}">Editar</a> |
-                    <a th:href="@{/admin/clientes/delete/{id}(id=${c.id})}"
-                       onclick="return confirm('¿Seguro que deseas eliminar este cliente?')">Eliminar</a>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="header-section">
+        <h2 class="title">Gestión de Clientes</h2>
+        <p class="subtitle">Listado de todos los clientes registrados en el sistema.</p>
+    </div>
+
+    <div class="table-container">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Teléfono</th>
+                    <th>Dirección</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="c : ${clientes}">
+                    <td th:text="${c.id}"></td>
+                    <td th:text="${c.nombre}"></td>
+                    <td th:text="${c.email}"></td>
+                    <td th:text="${c.telefono}"></td>
+                    <td th:text="${c.direccion}"></td>
+                    <td class="actions">
+                        <a class="btn-edit" th:href="@{/admin/clientes/edit/{id}(id=${c.id})}">
+                            Editar
+                        </a>
+                        <a class="btn-delete" th:href="@{/admin/clientes/delete/{id}(id=${c.id})}"
+                            onclick="return confirm('¿Seguro que deseas eliminar este cliente?')">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+
 </div>
 
 </html>

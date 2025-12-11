@@ -1,53 +1,177 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Checkout | AlphaBike</title>
+    <title>Checkout | Confirmar Pedido</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            background: url('/media/accesorios1.jpg') no-repeat center center/cover;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(3px);
+            z-index: -1;
+        }
+
+        .checkout-container {
+            max-width: 900px;
+            margin: 120px auto 60px auto;
+            padding: 30px;
+            background: black;
+            backdrop-filter: blur(8px);
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .payment-details {
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        .info-box {
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            margin-bottom: 25px;
+        }
+
+
+
+        .payment-options label {
+            display: block;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .table-items th {
+            background: rgba(0, 0, 0, 0.75);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .table-items td {
+            padding: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .table-items tfoot td {
+            font-size: 1.2em;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.05);
+        }
+    </style>
 </head>
-<body>
-    <div class="container">
-        <h2>Checkout y Pago Final</h2>
-        
+
+<body th:style="'background: url(' + @{/images/media/accesorios1.jpg} + ') no-repeat center center/cover;'"
+    style="position: relative; min-height: 100vh; background-attachment: fixed;">
+
+    <div style="
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(2px);
+    z-index: 0;
+"></div>
+    <div th:replace="~{fragments/header :: main-header}"></div>
+
+    <div class="container checkout-container">
+        <h1>Checkout y Pago Final</h1>
+
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}">Error al procesar el pago.</div>
+
         <h3>Datos de Envío</h3>
-        <p><strong>Cliente:</strong> <span th:text="${cliente.nombre} + ' ' + ${cliente.apellido}"></span></p>
-        <p><strong>Dirección:</strong> <span th:text="${cliente.direccion}"></span></p>
-        <p><strong>Teléfono:</strong> <span th:text="${cliente.telefono}"></span></p>
-        <hr>
-        
+        <div style="border: 1px solid #eee; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+            <p><strong>Cliente:</strong> <span th:text="${cliente.nombre} + ' ' + ${cliente.apellido}"></span></p>
+            <p><strong>Email:</strong> <span th:text="${cliente.email}"></span></p>
+            <p><strong>Dirección:</strong> <span th:text="${cliente.direccion}"></span></p>
+            <p><strong>Teléfono:</strong> <span th:text="${cliente.telefono}"></span></p>
+        </div>
+
+
         <h3>Resumen del Pedido</h3>
-        <table class="table">
+        <table class="table table-items" style="width: 100%;">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th style="width: 100px;">Precio Unitario</th>
+                    <th style="width: 80px;">Cantidad</th>
+                    <th style="width: 100px;">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${items}">
+                    <td th:text="${item.producto.nombre}"></td>
+                    <td th:text="${#numbers.formatCurrency(item.producto.precio)}"></td>
+                    <td th:text="${item.cantidad}"></td>
+                    <td th:text="${#numbers.formatCurrency(item.subtotal)}"></td>
+                </tr>
+            </tbody>
             <tfoot>
                 <tr>
-                    <td colspan="4" style="text-align: right;"><strong>TOTAL A PAGAR:</strong></td>
+                    <td colspan="3" style="text-align: right;"><strong>TOTAL A PAGAR:</strong></td>
                     <td th:text="${#numbers.formatCurrency(total)}"></td>
                 </tr>
             </tfoot>
         </table>
-        
-        <hr>
-        
-        <h3>Selecciona Método de Pago</h3>
+
+
+        <h3 style="margin-top: 30px;">Selecciona Método de Pago</h3>
+
         <form th:action="@{/carrito/confirmar-pago}" method="post">
-            
-            <label>
-                <input type="radio" name="metodoPago" value="tarjeta" required> Tarjeta de Débito/Crédito
-            </label>
-            <div class="payment-details" style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
-                <p>Simulación: Pago con Tarjeta</p>
-                <input type="text" placeholder="Número de Tarjeta" required>
+
+            <div class="payment-options">
+
+                <label>
+                    <input type="radio" name="metodoPago" value="TARJETA" required> Tarjeta de Débito/Crédito
+                </label>
+                <div class="payment-details">
+                    <p style="color: #666;">Simulación: Pago con Tarjeta</p>
+                    <input type="text" placeholder="Número de Tarjeta"
+                        style="width: 90%; padding: 8px; margin-bottom: 5px;">
+                </div>
+
+                <label>
+                    <input type="radio" name="metodoPago" value="YAPE" required> Yape
+                </label>
+                <div class="payment-details">
+                    <p style="color: #666;">Simulación: Pago con Yape (Sería mediante QR o número de teléfono)</p>
+                    <input type="tel" placeholder="Número de Teléfono Yape" style="width: 90%; padding: 8px;">
+                </div>
             </div>
 
-            <label>
-                <input type="radio" name="metodoPago" value="yape" required> Yape
-            </label>
-            <div class="payment-details" style="border: 1px solid #ccc; padding: 10px; margin-bottom: 20px;">
-                <p>Simulación: Pago con Yape (Sería mediante QR o número de teléfono)</p>
-                <input type="tel" placeholder="Número de Teléfono Yape" required>
-            </div>
+            <p style="margin-top: 20px; font-size: 0.9em;">
+                Al hacer clic en "Finalizar Compra", el pedido se registrará y se asumirá el pago exitoso (según la
+                simulación en el controlador).
+            </p>
 
-            <button type="submit" class="btn btn-success">Finalizar Compra y Pagar</button>
+            <button type="submit" class="btn btn-success" style="padding: 10px 20px;">Finalizar Compra y Pagar</button>
+            <a th:href="@{/carrito}" class="btn btn-secondary">Volver al Carrito</a>
         </form>
+
     </div>
+
 </body>
+
 </html>

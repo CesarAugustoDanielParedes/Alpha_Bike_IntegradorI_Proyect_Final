@@ -4,53 +4,6 @@
     <meta charset="UTF-8">
     <title>Productos | AlphaBike</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <style>
-        /* Estilos específicos para el layout de filtros */
-        .catalogo-layout {
-            display: flex;
-            gap: 30px;
-            margin-top: 30px;
-        }
-        .filtro-sidebar {
-            width: 250px;
-            background: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            position: sticky; /* Fija la barra al hacer scroll */
-            top: 20px;
-            height: fit-content;
-        }
-        .product-list-area {
-            flex-grow: 1;
-        }
-        .filtro-sidebar label {
-            display: block;
-            margin-top: 15px;
-            margin-bottom: 5px;
-            font-weight: bold;
-            color: #0a1a2f;
-        }
-        .filtro-sidebar input, .filtro-sidebar select {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
-        .btn-filter {
-            background-color: #d32f2f; 
-            color: white; 
-            margin-top: 20px; 
-            width: 100%;
-        }
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-        /* ... (el resto de estilos de producto-card, etc., se mantiene) ... */
-    </style>
 </head>
 <body>
     <div th:replace="~{fragments/header :: main-header}"></div>

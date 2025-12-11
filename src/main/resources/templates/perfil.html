@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Perfil - AlphaBike</title>
+    
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .perfil-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 40px auto; /* Centrar la tarjeta */
+            text-align: left;
+        }
+
+        .perfil-card h2 {
+            font-size: 2em;
+            color: #0a1a2f;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        .perfil-info p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            color: #0a1a2f;
+        }
+
+        .perfil-info strong {
+            display: inline-block;
+            width: 120px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .perfil-actions {
+            margin-top: 30px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+    <div th:replace="~{fragments/header :: main-header}"></div>
+    
+    <main class="section-padded">
+        <h1 class="section-title">Información de tu Cuenta</h1>
+        
+        <div class="perfil-card">
+            <h2>Datos Personales</h2>
+            
+            <div th:if="${cliente != null}" class="perfil-info">
+                
+                <p>
+                    <strong>ID Cliente:</strong> 
+                    <span th:text="${cliente.id}">[ID]</span>
+                </p>
+
+                <p>
+                    <strong>Nombre Completo:</strong> 
+                    <span th:text="${cliente.nombre}">[Nombre]</span> 
+                    <span th:text="${cliente.apellido}">[Apellido]</span>
+                </p>
+                
+                <p>
+                    <strong>Email:</strong> 
+                    <span th:text="${cliente.email}">[correo@ejemplo.com]</span>
+                </p>
+                
+                <p>
+                    <strong>Teléfono:</strong> 
+                    <span th:text="${cliente.telefono}">[987 654 321]</span>
+                </p>
+                
+                <p>
+                    <strong>Dirección:</strong> 
+                    <span th:text="${cliente.direccion}">[Dirección Completa]</span>
+                </p>
+                
+              
+            
+            <div th:unless="${cliente != null}">
+                <p>No se pudo cargar la información de tu perfil. Intenta iniciar sesión de nuevo.</p>
+            </div>
+        </div>
+    </main>
+    
+    <div th:insert="~{fragments/footer :: main-footer}"></div>
+
+</body>
+</html>

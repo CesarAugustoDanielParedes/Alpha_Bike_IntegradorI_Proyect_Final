@@ -1,4 +1,3 @@
-// src/main/java/com/alphabike/ecommerce/model/Pedido.java
 package com.alphabike.ecommerce.model;
 
 import jakarta.persistence.*;
@@ -14,9 +13,13 @@ public class Pedido {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+    
     private LocalDateTime fechaCreacion;
     private String numero; // Número de boleta/orden
     private Double total;
+    
+    // 🟢 CAMPO AÑADIDO: Estado del pedido (Ej: Pagado, Enviado, Entregado)
+    private String estado; 
     
     // Relaciones
     @ManyToOne // Muchos pedidos pueden pertenecer a un cliente

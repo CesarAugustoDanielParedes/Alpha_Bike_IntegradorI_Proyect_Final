@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros</title>
+    <style>
+        /* ============================
+   HERO NOSOTROS
+============================ */
+        .hero-nosotros {
+            position: relative;
+            height: 70vh;
+            background: url('/images/media/alphabike.jpeg') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-nosotros::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(2px);
+        }
+
+        .textos-header {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .textos-header h1 {
+            font-size: 3rem;
+            color: #fff;
+            font-weight: 700;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+        }
+
+        .textos-header h2 {
+            margin-top: 10px;
+            font-size: 1.6rem;
+            color: #ff2d2d;
+            font-weight: 600;
+        }
+
+
+        /* ============================
+   TITULOS GENERALES
+============================ */
+        .titulo {
+            font-size: 2.3rem;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ff2d2d;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-shadow: 0 0 8px rgba(255, 0, 0, 0.3);
+        }
+
+        /* ============================
+   SOBRE NOSOTROS – TARJETA
+============================ */
+        .sobre-nosotros {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 50px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 1100px;
+            margin: 80px auto;
+            backdrop-filter: blur(5px);
+            border: 2px solid #ff2d2d;
+        }
+
+        .contenedor-sobre-nosotros {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .imagen-about-us {
+            width: 350px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .contenido-textos h3 {
+            font-size: 1.6rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .contenido-textos h3 span {
+            background: #ff2d2d;
+            padding: 6px 12px;
+            margin-right: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .contenido-textos p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        /* ============================
+   GALERÍA – VENTAJAS
+============================ */
+        .portafolio {
+            margin-top: 80px;
+        }
+
+        .galeria-port {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .imagen-port {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid #ff2d2d;
+            transition: transform 0.3s ease;
+        }
+
+        .imagen-port:hover {
+            transform: scale(1.04);
+        }
+
+        .hover-galeria {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .imagen-port:hover .hover-galeria {
+            opacity: 1;
+        }
+
+        .hover-galeria p {
+            color: #fff;
+            margin-top: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* ============================
+   MAPA
+============================ */
+        .mapa {
+            margin-top: 80px;
+            padding-bottom: 50px;
+        }
+
+        .mapas h2 {
+            color: #ff2d2d;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+
+    <!-- CSS PROPIO DE NOSOTROS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Agdasima:wght@400;700&family=Courier+Prime:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Lora:wght@400;700&family=Manrope:wght@200;800&family=Nunito:wght@200;1000&family=Open+Sans:wght@300;800&family=Raleway:wght@700&family=Roboto:wght@100;900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- HEADER GLOBAL -->
+    <div th:replace="~{fragments/header :: main-header}"></div>
+
+    <header class="hero-nosotros">
+        <section class="textos-header">
+            <h1>Especialistas en mantenimiento y refracciones</h1>
+            <h2>Potencia tu bici en un 200%</h2>
+        </section>
+
+        <div class="wave" style="height:150px; overflow:hidden;">
+            <svg viewBox="0 0 500 150" preserveAspectRatio="none" style="height:100%; width:100%;">
+                <path d="M-4.28,90.40 C294.25,158.66 311.17,51.80 500.00,50.13 L500.00,150.39 L0.00,150.39 Z"
+                    style="stroke:none; fill:#ffffff;"></path>
+            </svg>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- SOBRE NOSOTROS -->
+        <section class="contenedor sobre-nosotros">
+            <h2 class="titulo">Nuestra oferta</h2>
+
+            <div class="contenedor-sobre-nosotros">
+                <img th:src="@{/images/media/imagenfirst.svg}" alt="imagen sobre nosotros" class="imagen-about-us">
+
+                <div class="contenido-textos">
+                    <h3><span>1</span> Mantenimiento integral y refracciones</h3>
+                    <p>
+                        Somos especialistas en mantenimiento y refracciones, así como en venta de bicicletas. Abarcamos
+                        modelos
+                        de gama media hasta la más alta, ofreciendo atención personalizada y calidad garantizada.
+                    </p>
+
+                    <h3><span>2</span> Precios asequibles</h3>
+                    <p>
+                        Nuestra cadena de suministros combina eficiencia en la producción propia, junto a proveedores
+                        locales
+                        cuidadosamente seleccionados para mantener precios accesibles sin perder calidad.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PORTAFOLIO / VENTAJAS -->
+        <section class="portafolio">
+            <div class="contenedor">
+                <h2 class="titulo">Ventajas competitivas</h2>
+
+                <div class="galeria-port">
+
+                    <div class="imagen-port">
+                        <img th:src="@{/images/media/por1.png}" alt="">
+                        <div class="hover-galeria">
+                            <img th:src="@{/images/media/imagendebici.png}" alt="">
+                            <p>Autenticación de seguridad</p>
+                        </div>
+                    </div>
+
+                    <div class="imagen-port">
+                        <img th:src="@{/images/media/por2.png}" alt="">
+                        <div class="hover-galeria">
+                            <img th:src="@{/images/media/imagendebici.png}" alt="">
+                            <p>Creación de cuenta</p>
+                        </div>
+                    </div>
+
+                    <div class="imagen-port">
+                        <img th:src="@{/images/media/por3.png}" alt="">
+                        <div class="hover-galeria">
+                            <img th:src="@{/images/media/imagendebici.png}" alt="">
+                            <p>Productos organizados</p>
+                        </div>
+                    </div>
+
+                    <div class="imagen-port">
+                        <img th:src="@{/images/media/por4.png}" alt="">
+                        <div class="hover-galeria">
+                            <img th:src="@{/images/media/imagendebici.png}" alt="">
+                            <p>Página web dinámica</p>
+                        </div>
+                    </div>
+
+                    <div class="imagen-port">
+                        <img th:src="@{/images/media/por5.png}" alt="">
+                        <div class="hover-galeria">
+                            <img th:src="@{/images/media/imagendebici.png}" alt="">
+                            <p>Compras online</p>
+                        </div>
+                    </div>
+
+                    <div class="imagen-port">
+                        <img th:src="@{/images/media/por6.png}" alt="">
+                        <div class="hover-galeria">
+                            <img th:src="@{/images/media/imagendebici.png}" alt="">
+                            <p>Contacto por WhatsApp</p>
+                        </div>
+                    </div>
+
+                    <div class="imagen-port">
+                        <img th:src="@{/images/media/por7.png}" alt="">
+                        <div class="hover-galeria">
+                            <img th:src="@{/images/media/imagendebici.png}" alt="">
+                            <p>Productos de calidad</p>
+                        </div>
+                    </div>
+
+                    <div class="imagen-port">
+                        <img th:src="@{/images/media/por8.png}" alt="">
+                        <div class="hover-galeria">
+                            <img th:src="@{/images/media/imagendebici.png}" alt="">
+                            <p>Diversos productos</p>
+                        </div>
+                    </div>
+
+                    <div class="imagen-port">
+                        <img th:src="@{/images/media/por9.png}" alt="">
+                        <div class="hover-galeria">
+                            <img th:src="@{/images/media/imagendebici.png}" alt="">
+                            <p>Bicicletas premium</p>
+                        </div>
+                    </div>
+
+                    <div class="imagen-port">
+                        <img th:src="@{/images/media/por10.png}" alt="">
+                        <div class="hover-galeria">
+                            <img th:src="@{/images/media/imagendebici.png}" alt="">
+                            <p>Mapa online</p>
+                        </div>
+                    </div>
+
+                    <div class="imagen-port">
+                        <img th:src="@{/images/media/por11.png}" alt="">
+                        <div class="hover-galeria">
+                            <img th:src="@{/images/media/imagendebici.png}" alt="">
+                            <p>Comprobante digital</p>
+                        </div>
+                    </div>
+
+                    <div class="imagen-port">
+                        <img th:src="@{/images/media/por12.png}" alt="">
+                        <div class="hover-galeria">
+                            <img th:src="@{/images/media/imagendebici.png}" alt="">
+                            <p>Compras exitosas</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- MAPA -->
+        <section class="mapa">
+            <div class="mapas">
+                <h2 class="titulo">Mapa online</h2>
+
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7806.354702074688!2d-77.0901732891798!3d-11.962219847555472!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105cf006edf4c8f%3A0xfe0fe03516e227ed!2sALPHA%20BIKE!5e0!3m2!1ses-419!2spe!4v1763830051336!5m2!1ses-419!2spe"
+                    width="100%" height="600" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER GLOBAL -->
+    <div th:replace="~{fragments/footer :: main-footer}"></div>
+
+</body>
+
+</html>

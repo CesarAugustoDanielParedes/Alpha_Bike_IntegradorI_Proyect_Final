@@ -8,4 +8,6 @@ import org.springframework.stereotype.Repository;
 public interface ClienteRepository extends JpaRepository<Cliente, Integer> {
     // Spring Data JPA lo implementa automáticamente al ver el prefijo 'findBy'
     Cliente findByEmail(String email);
+
+    
 }

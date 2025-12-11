@@ -2,23 +2,103 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="'Editar Categoría: ' + ${categoria.nombre} + ' | AlphaBike Admin'"></title>
+    <title th:text="'Editar Categoría: ' + ${categoria.nombre} + ' | AlphaBike Admin'">Editar Categoría</title>
     <link rel="stylesheet" th:href="@{/css/admin.css}">
+
+    <style>
+        .form-card {
+            background: #ffffff15;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+            backdrop-filter: blur(6px);
+            max-width: 500px;
+            margin: 40px auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 12px;
+            display: block;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 6px #007bff55;
+        }
+
+        .buttons {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* Botones iguales en tamaño */
+        button,
+        a.cancel-btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            min-width: 140px;
+            text-align: center;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        button {
+            background: #007bff;
+            border: none;
+            color: white;
+        }
+
+        button:hover {
+            background: #005ad1;
+        }
+
+        a.cancel-btn {
+            background: #888;
+            color: white;
+        }
+
+        a.cancel-btn:hover {
+            background: #666;
+        }
+    </style>
 </head>
 <body>
     <div class="container">
-        <h2 th:text="'Editar Categoría: ' + ${categoria.nombre}">Editar Categoría</h2>
+        <div class="form-card">
+            <h2 th:text="'Editando Categoría: ' + ${categoria.nombre}">Editar Categoría</h2>
 
-        <form th:action="@{/admin/categorias/save}" method="post" th:object="${categoria}">
-            
-            <input type="hidden" th:field="*{id}">
+            <form th:action="@{/admin/categorias/save}" method="post" th:object="${categoria}">
+                <input type="hidden" th:field="*{id}">
 
-            <label for="nombre">Nombre de la Categoría:</label>
-            <input type="text" id="nombre" th:field="*{nombre}" required>
-            
-            <button type="submit">Guardar Cambios</button>
-            <a th:href="@{/admin/categorias}">Cancelar</a>
-        </form>
+                <label for="nombre">Nombre de la Categoría:</label>
+                <input type="text" id="nombre" th:field="*{nombre}" required>
+
+                <div class="buttons">
+                    <button type="submit">Guardar Cambios</button>
+                    <a class="cancel-btn" th:href="@{/admin/categorias}">Cancelar</a>
+                </div>
+            </form>
+        </div>
     </div>
 </body>
 </html>

@@ -2,33 +2,169 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Crear Banner | AlphaBike Admin</title>
+    <title>Editar Banner | AlphaBike Admin</title>
     <link rel="stylesheet" th:href="@{/css/admin.css}">
+    
+    <style>
+        .form-card {
+            background: #ffffff15;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+            backdrop-filter: blur(6px);
+            max-width: 700px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 15px;
+            display: block;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+            transition: 0.2s;
+            background: #fff;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 6px #007bff55;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .img-preview {
+            margin-top: 18px;
+            background: #f7f7f7;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .img-preview img {
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* Botones */
+        button,
+        a.btn-secondary {
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            min-width: 160px;
+            text-align: center;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        button.btn-primary {
+            background: #007bff;
+            color: white;
+            border: none;
+        }
+
+        button.btn-primary:hover {
+            background: #005ad1;
+        }
+
+        a.btn-secondary {
+            background: #777;
+            color: white;
+        }
+
+        a.btn-secondary:hover {
+            background: #555;
+        }
+    </style>
+
 </head>
 <body>
-       <div class="container">
-        <h2 th:text="'Editar Banner: ' + ${banner.titulo}">Editar Banner</h2>
+
+    <div class="container">
+
+        <div class="form-card">
+            <h2 th:text="'Editar Banner: ' + ${banner.titulo}"></h2>
+
+            <form th:action="@{/admin/banners/save}" method="post" th:object="${banner}" enctype="multipart/form-data">
+                
+                <input type="hidden" th:field="*{id}">
+                <input type="hidden" th:field="*{imagen}">
+
+                <label for="titulo">Título:</label>
+                <input type="text" id="titulo" th:field="*{titulo}" required>
+
+                <label for="descripcion">Descripción:</label>
+                <textarea id="descripcion" th:field="*{descripcion}" placeholder="Texto que aparecerá sobre el banner"></textarea>
+
+                <label for="ubicacion">Ubicación del Banner:</label>
+                <select id="ubicacion" th:field="*{ubicacion}" required>
+                    <option value="">-- Seleccione Dónde Mostrar --</option>
+                    <option value="HERO">Carrusel Principal (Hero)</option>
+                    <option value="CATEGORIA_PROMO">Bajo Navega por Categorías</option>
+                    <option value="MARCA_PROMO">Bajo Nuestras Marcas Exclusivas</option>
+                </select>
+
+                <label for="file">Subir Nueva Imagen:</label>
+                <input type="file" id="file" th:field="*{file}" accept="image/*">
+
+                <!-- PREVISUALIZACIÓN -->
+                <div class="img-preview" th:if="${banner.imagen != null and !banner.imagen.isEmpty()}">
+                    <strong>Imagen actual:</strong>
+                    <br>
+                    <img th:src="@{/uploads/banners/{img}(img=${banner.imagen})}" width="200" alt="Imagen actual">
+                </div>
+
+                <label for="enlaceDestino">Enlace Destino:</label>
+                <input type="text" id="enlaceDestino" th:field="*{enlaceDestino}" placeholder="https://...">
+
+                <label for="orden">Orden (1 = primero):</label>
+                <input type="number" id="orden" th:field="*{orden}" min="1" required>
+
+                <label style="margin-top: 18px;">
+                    <input type="checkbox" th:field="*{activo}"> Activo (Mostrar en el sitio web)
+                </label>
+
+                <div class="buttons">
+                    <button type="submit" class="btn-primary">Guardar Banner</button>
+                    <a th:href="@{/admin/banners}" class="btn-secondary">Cancelar</a>
+                </div>
+
+            </form>
         </div>
 
-        <form th:action="@{/admin/banners/save}" method="post" th:object="${banner}">
-            
-            <input type="hidden" th:field="*{id}">
-
-            <label for="titulo">Título:</label>
-            <input type="text" id="titulo" th:field="*{titulo}" required>
-
-            <label for="descripcion">Descripción:</label>
-            <textarea id="descripcion" th:field="*{descripcion}"></textarea>
-            
-            <label for="imagenUrl">URL o Ruta de Imagen:</label>
-            <input type="text" id="imagenUrl" th:field="*{imagenUrl}" required>
-            
-            <label for="orden">Orden (Prioridad 1 es el primero):</label>
-            <input type="number" id="orden" th:field="*{orden}" min="1" required>
-            
-            <button type="submit">Guardar Banner</button>
-            <a th:href="@{/admin/banners}">Cancelar</a>
-        </form>
     </div>
+
 </body>
 </html>

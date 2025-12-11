@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Recuperar Contraseña | AlphaBike</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .overlay-dark {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(2px);
+            z-index: 0;
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            background: rgba(0, 0, 0, 0.85);
+            padding: 30px 40px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            color: white;
+            z-index: 3;
+            position: relative;
+        }
+
+        .login-box h2 {
+            margin-bottom: 15px;
+            font-size: 1.6em;
+            color: white;
+            border-bottom: 2px solid red;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .login-box label {
+            display: block;
+            text-align: left;
+            font-weight: bold;
+            margin-top: 15px;
+            color: white;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid red;
+            border-radius: 6px;
+            background-color: #111;
+            color: white;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin-top: 25px;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #cc0000;
+        }
+
+        .text-links a {
+            display: block;
+            color: red;
+            text-decoration: none;
+            margin-top: 12px;
+        }
+
+        .text-links a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #ff4b4b;
+            font-weight: bold;
+        }
+
+        .success-message {
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body th:style="'background-image: url(' + @{/images/media/accesorios4.jpg} + ');'">
+
+    <div class="overlay-dark"></div>
+
+    <div class="login-container">
+        <div class="login-box">
+            <h2 style="color: white;">Recuperar Contraseña</h2>
+
+            <div th:if="${error}" class="error-message" th:text="${error}"></div>
+            <div th:if="${success}" class="success-message" th:text="${success}"></div>
+
+            <form th:action="@{/recuperar/enviar}" method="post">
+                <label for="email" style="color: white;">Correo electrónico:</label>
+                <input type="email" id="email" name="email" placeholder="ejemplo@email.com" required>
+
+                <button type="submit" class="btn-primary">Enviar código</button>
+            </form>
+
+            <div class="text-links">
+                <a th:href="@{/login}" style="color: red;">Volver al inicio de sesión</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

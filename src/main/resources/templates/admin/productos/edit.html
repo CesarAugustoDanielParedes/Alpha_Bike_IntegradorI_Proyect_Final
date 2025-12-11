@@ -2,64 +2,174 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="'Editar Producto: ' + ${producto.nombre} + ' | AlphaBike Admin'"></title> 
+    <title th:text="'Editar Producto: ' + ${producto.nombre} + ' | AlphaBike Admin'"></title>
     <link rel="stylesheet" th:href="@{/css/admin.css}">
-</head>
-<body>
-    <div class="container">
-        <h2 th:text="'Editar Producto: ' + ${producto.nombre}">Editar Producto</h2>
+    <style>
 
-        <form th:action="@{/admin/productos/save}" method="post" th:object="${producto}" enctype="multipart/form-data">
+        /* ----- CONTENEDOR GENERAL ----- */
+        .edit-card {
+            max-width: 750px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .edit-card h2 {
+            text-align: center;
+            color: #0a1a2f;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f44336;
+            font-size: 1.6rem;
+        }
+
+        /* ----- INPUTS Y LABELS ----- */
+        .edit-card label {
+            font-weight: bold;
+            margin-top: 12px;
+            display: block;
+            color: #0a1a2f;
+        }
+
+        .edit-card input[type="text"],
+        .edit-card input[type="number"],
+        .edit-card textarea,
+        .edit-card select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #c9c9c9;
+            border-radius: 6px;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .edit-card input:focus,
+        .edit-card select:focus,
+        .edit-card textarea:focus {
+            border-color: #003366;
+            box-shadow: 0 0 5px rgba(0, 51, 102, 0.3);
+            outline: none;
+        }
+
+        /* ----- IMAGEN ACTUAL ------ */
+        .image-preview {
+            margin: 10px 0 20px 0;
+            text-align: center;
+        }
+
+        .image-preview img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 3px solid #ddd;
+            transition: transform 0.3s;
+        }
+
+        .image-preview img:hover {
+            transform: scale(1.05);
+        }
+
+        /* ----- BOTONES ----- */
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: #28a745;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: #1e873a;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            display: block;
+            text-align: center;
+            margin-top: 12px;
+            color: #003366;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .btn-cancel:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="edit-card">
+
+        <h2 th:text="'Editar Producto: ' + ${producto.nombre}"></h2>
+
+        <form th:action="@{/admin/productos/save}" method="post"
+              th:object="${producto}" enctype="multipart/form-data">
 
             <input type="hidden" th:field="*{id}">
 
-            <label for="nombre">Nombre:</label>
+            <label for="nombre">Nombre del Producto:</label>
             <input type="text" id="nombre" th:field="*{nombre}" required>
 
             <label for="descripcion">Descripción:</label>
-            <textarea id="descripcion" th:field="*{descripcion}" required></textarea>
+            <textarea id="descripcion" th:field="*{descripcion}" rows="4" required></textarea>
 
             <label for="precio">Precio:</label>
-            <input type="number" id="precio" th:field="*{precio}" step="0.01" required>
-            
-            <label for="stock">Stock:</label>
+            <input type="number" id="precio" step="0.01" th:field="*{precio}" required>
+
+            <label for="stock">Stock Disponible:</label>
             <input type="number" id="stock" th:field="*{stock}" required>
-            
+
             <label>Imagen Actual:</label>
-            <div th:if="*{imagen != null and !*{imagen.isEmpty()}}">
-                <img th:src="@{/images/productos/{img}(img=*{imagen})}" alt="Imagen Actual" width="100">
+            <div class="image-preview"
+                th:if="${producto.imagen != null and !#strings.isEmpty(producto.imagen)}">
+                <img th:src="@{/images/productos/{img}(img=${producto.imagen})}">
             </div>
-            
+
             <label for="imagen">Cambiar Imagen:</label>
             <input type="file" id="imagen" name="file" accept="image/*">
-            <input type="hidden" th:field="*{imagen}"> 
+            <input type="hidden" th:field="*{imagen}">
 
-            <button type="submit">Guardar Cambios</button>
-            <a th:href="@{/admin/productos}">Cancelar</a>
-        </form>
-        
-    <label for="marca">Marca:</label>
+            <label for="marca">Marca:</label>
             <select id="marca" th:field="*{marca}" required>
-                <option value="">Seleccione una Marca</option> 
-                <option th:each="marcaItem : ${marcas}" 
-                        th:value="${marcaItem.id}" 
-                        th:text="${marcaItem.nombre}">
-                    Marca Ejemplo
+                <option value="">Seleccione una Marca</option>
+                <option th:each="marcaItem : ${marcas}"
+                        th:value="${marcaItem.id}"
+                        th:text="${marcaItem.nombre}"
+                        th:selected="${producto.marca != null and producto.marca.id == marcaItem.id}">
                 </option>
             </select>
 
             <label for="categoria">Categoría:</label>
             <select id="categoria" th:field="*{categoria}" required>
                 <option value="">Seleccione una Categoría</option>
-                <option th:each="categoriaItem : ${categorias}" 
-                        th:value="${categoriaItem.id}" 
-                        th:text="${categoriaItem.nombre}">
-                    Categoría Ejemplo
+                <option th:each="categoriaItem : ${categorias}"
+                        th:value="${categoriaItem.id}"
+                        th:text="${categoriaItem.nombre}"
+                        th:selected="${producto.categoria != null and producto.categoria.id == categoriaItem.id}">
                 </option>
             </select>
-            
-            <button type="submit">Guardar Cambios</button>
-            <a th:href="@{/admin/productos}">Cancelar</a>
+
+            <button type="submit" class="btn-submit">Guardar Cambios</button>
+            <a th:href="@{/admin/productos}" class="btn-cancel">Cancelar</a>
+
         </form>
     </div>
 </body>

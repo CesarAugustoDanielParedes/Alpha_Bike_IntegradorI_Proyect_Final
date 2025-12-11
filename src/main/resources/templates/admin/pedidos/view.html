@@ -1,27 +1,148 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title th:text="'Detalle Pedido: ' + ${pedido.numero} + ' | AlphaBike Admin'"></title>
-    <link rel="stylesheet" th:href="@{/css/admin.css}">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        span,
+        p,
+        td,
+        th {
+            color: #333 !important;
+        }
+
+        .order-details span {
+            color: #333;
+        }
+
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #1a73e8;
+            font-weight: 700;
+        }
+
+        h3 {
+            margin-top: 25px;
+            color: #444;
+            border-left: 5px solid #1a73e8;
+            padding-left: 10px;
+            font-size: 20px;
+        }
+
+        .order-details p {
+            font-size: 16px;
+            padding: 5px 0;
+        }
+
+        strong {
+            color: #000;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        thead {
+            background: #1a73e8;
+            color: white;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        tbody tr {
+            background: #f9fbff;
+            border-bottom: 1px solid #e0e6f1;
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #e8f0fe;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            background: #1a73e8;
+            color: rgb(5, 4, 4);
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.2s;
+            font-weight: 600;
+        }
+
+        a:hover {
+            background: #155fc0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
 </head>
+
 <body>
+
     <div class="container">
-        <h2 th:text="'Detalle del Pedido: ' + ${pedido.numero}">Detalle del Pedido</h2>
+        <h2 th:text="'Detalle del Pedido: ' + ${pedido.numero}"></h2>
 
         <div class="order-details">
+
             <h3>Información del Cliente</h3>
-            <p><strong>Nombre:</strong> <span th:text="${pedido.cliente.nombre} + ' ' + ${pedido.cliente.apellido}"></span></p>
+            <p><strong>Nombre:</strong> <span
+                    th:text="${pedido.cliente.nombre} + ' ' + ${pedido.cliente.apellido}"></span></p>
             <p><strong>Email:</strong> <span th:text="${pedido.cliente.email}"></span></p>
             <p><strong>Dirección:</strong> <span th:text="${pedido.cliente.direccion}"></span></p>
             <p><strong>Teléfono:</strong> <span th:text="${pedido.cliente.telefono}"></span></p>
-            
+
             <h3>Detalles del Pedido</h3>
-            <p><strong>Fecha:</strong> <span th:text="${#temporals.format(pedido.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></span></p>
+            <p><strong>Fecha:</strong> <span
+                    th:text="${#temporals.format(pedido.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></span></p>
+            <p><strong>Estado:</strong> <span th:text="${pedido.estado}"></span></p>
             <p><strong>Total:</strong> <span th:text="${#numbers.formatCurrency(pedido.total)}"></span></p>
-            
+
             <h3>Productos Comprados</h3>
-            <table class="table">
+            <table>
                 <thead>
                     <tr>
                         <th>Producto</th>
@@ -30,19 +151,27 @@
                         <th>Subtotal</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     <tr th:each="detalle : ${pedido.detalles}">
-                        <td th:text="${detalle.nombre}"></td>
+                        <td th:text="${detalle.producto.nombre}"></td>
+
                         <td th:text="${detalle.cantidad}"></td>
                         <td th:text="${#numbers.formatCurrency(detalle.precio)}"></td>
-                        <td th:text="${#numbers.formatCurrency(detalle.total)}"></td>
+                        <td th:text="${#numbers.formatCurrency(detalle.cantidad * detalle.precio)}"></td>
                     </tr>
                 </tbody>
             </table>
-            <p><strong>Total Final:</strong> <span th:text="${#numbers.formatCurrency(pedido.total)}"></span></p>
+
+            <p style="margin-top: 20px; font-size: 18px;">
+                <strong>Total Final:</strong>
+                <span th:text="${#numbers.formatCurrency(pedido.total)}"></span>
+            </p>
         </div>
-        
-        <a th:href="@{/admin/pedidos}">Volver a la Lista de Pedidos</a>
+
+        <a th:href="@{/admin/pedidos}">← Volver a los pedidos</a>
     </div>
+
 </body>
+
 </html>

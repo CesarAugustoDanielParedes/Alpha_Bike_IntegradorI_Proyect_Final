@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Verificar Cuenta | AlphaBike</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .overlay-dark {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(2px);
+            z-index: 1;
+            /* overlay por debajo de la tarjeta */
+            pointer-events: none;
+            /* evita que capture clicks por accidente */
+        }
+
+
+        .card {
+            position: relative;
+            /* crea contexto de apilamiento para la tarjeta */
+            z-index: 2;
+            /* aseguramos que quede por encima del overlay */
+            background: rgba(0, 0, 0, 0.92);
+            /* fondo oscuro pero no totalmente opaco */
+            padding: 40px;
+            width: 420px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(211, 47, 47, 0.12);
+            color: #fff;
+        }
+
+
+        h2 {
+            margin-bottom: 10px;
+            color: #d00;
+        }
+
+        p {
+            color: #d00;
+            margin-bottom: 25px;
+        }
+
+        .inputs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .inputs input {
+            width: 50px;
+            height: 55px;
+            border: 2px solid gray;
+            border-radius: 8px;
+            font-size: 24px;
+            text-align: center;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .inputs input:focus {
+            border-color: red;
+            box-shadow: 0 0 4px #d00;
+        }
+
+        button {
+            width: 100%;
+            background: red;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #d00;
+        }
+
+        .msg {
+            color: #d00;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body th:style="'background-image: url(' + @{/images/media/accesorios4.jpg} + ');'">
+
+    <div class="overlay-dark"></div>
+
+    <div class="card">
+
+        <h2>Verificar cuenta</h2>
+        <p>Ingresa el código de 6 dígitos enviado a tu correo.</p>
+
+        <div th:if="${error}" class="msg" th:text="${error}"></div>
+        <div th:if="${success}" class="msg" style="color:green;" th:text="${success}"></div>
+
+        <form th:action="@{/registro/verificar-codigo}" method="post">
+
+            <input type="hidden" name="email" th:value="${email}" />
+
+            <div class="inputs">
+                <input type="text" maxlength="1" class="digit" id="d1">
+                <input type="text" maxlength="1" class="digit" id="d2">
+                <input type="text" maxlength="1" class="digit" id="d3">
+                <input type="text" maxlength="1" class="digit" id="d4">
+                <input type="text" maxlength="1" class="digit" id="d5">
+                <input type="text" maxlength="1" class="digit" id="d6">
+            </div>
+
+            <input type="hidden" name="codigo" id="codigoReal">
+
+            <button type="submit">Verificar</button>
+        </form>
+    </div>
+
+    <script>
+        const inputs = document.querySelectorAll(".digit");
+
+        inputs.forEach((input, index) => {
+            input.addEventListener("input", () => {
+                if (input.value.length === 1 && index < 5) {
+                    inputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "Backspace" && input.value === "" && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+
+        document.querySelector("form").addEventListener("submit", function () {
+            let codigo = "";
+            inputs.forEach(i => codigo += i.value);
+            document.querySelector("#codigoReal").value = codigo;
+        });
+    </script>
+
+</body>
+
+</html>

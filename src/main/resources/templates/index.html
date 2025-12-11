@@ -1,94 +1,135 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>AlphaBike - Venta de Bicicletas y Accesorios</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
+
 <body>
-    
+
     <div th:replace="~{fragments/header :: main-header}"></div>
-    
+
     <main>
+
         <div class="hero">
-            <video autoplay muted loop class="hero-video">
-                <source th:src="@{/media/hero_bike.mp4}" type="video/mp4"> 
-                Tu navegador no soporta el tag de video.
-            </video>
-            <div class="hero-text">
-                <h1>DOMINA LA RUTA</h1>
-                <p>Encuentra bicicletas de las mejores marcas y accesorios.</p>
-                <a th:href="@{/productos}" class="btn btn-red">Ver Productos</a>
+            <div th:if="${#lists.isEmpty(bannersHero)}">
+                <!-- VIDEO DE YOUTUBE DE FONDO -->
+                <div class="youtube-bg">
+                    <iframe
+                        src="https://www.youtube.com/embed/qz5wbZB5FBA?autoplay=1&mute=1&loop=1&playlist=qz5wbZB5FBA&controls=0&showinfo=0&modestbranding=1"
+                        frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="hero-text">
+                    <h1>DOMINA LA RUTA</h1>
+                    <p>Encuentra bicicletas de las mejores marcas y accesorios.</p>
+                    <a th:href="@{/productos}" class="btn btn-red">Ver Productos</a>
+                </div>
+            </div>
+
+            <div th:each="b, iter : ${bannersHero}" class="hero-content">
+                <a th:href="${b.enlaceDestino}">
+                    <img th:src="@{/uploads/banners/{img}(img=${b.imagen})}" th:alt="${b.titulo}" class="hero-image">
+                    <div class="hero-text">
+                        <h1 th:text="${b.titulo}"></h1>
+                        <p th:text="${b.descripcion}">Slogan del Banner.</p>
+                        <a th:href="${b.enlaceDestino}" class="btn btn-red">Ver Oferta</a>
+                    </div>
+                </a>
             </div>
         </div>
-
         <section class="section-padded">
             <h2 class="section-title">Productos Destacados</h2>
             <div class="product-carousel-wrapper">
                 <div class="product-carousel-container" id="productosDestacados">
-                    
-                    <div th:if="${#lists.isEmpty(productosDestacados)}" style="text-align: center; width: 100%; padding: 20px;">
+
+                    <div th:if="${#lists.isEmpty(productosDestacados)}"
+                        style="text-align: center; width: 100%; padding: 20px;">
                         <p>No hay productos destacados disponibles todavía. ¡Crea algunos en el Panel Admin!</p>
                     </div>
 
                     <div class="product-card" th:each="producto : ${productosDestacados}">
                         <a th:href="@{/productos/{id}(id=${producto.id})}">
-                            <img th:src="@{/images/productos/{img}(img=${producto.imagen})}" th:alt="${producto.nombre}">
-                            
+                            <img th:src="@{/images/productos/{img}(img=${producto.imagen})}"
+                                th:alt="${producto.nombre}">
+
                             <h3><span th:text="${producto.nombre}"></span></h3>
-                            
+
                             <p>Marca: <strong th:text="${producto.marca?.nombre}">Sin Marca</strong></p>
-                            
+
                             <p class="price" th:text="${#numbers.formatCurrency(producto.precio)}"></p>
                         </a>
-                        
-                        <button class="btn btn-red btn-add-to-cart" 
-                                th:data-product-id="${producto.id}"
-                                th:onclick="|location.href='@{/productos/{id}(id=${producto.id})}'|">
+
+                        <button class="btn btn-red btn-add-to-cart" th:data-product-id="${producto.id}"
+                            th:onclick="|location.href='@{/productos/{id}(id=${producto.id})}'|">
                             Añadir al Carrito
                         </button>
                     </div>
 
                 </div>
-                <button class="carousel-control prev-product" aria-label="Anterior Producto"><i class="fas fa-chevron-left"></i></button>
-                <button class="carousel-control next-product" aria-label="Siguiente Producto"><i class="fas fa-chevron-right"></i></button>
+                <button class="carousel-control prev-product" aria-label="Anterior Producto"><i
+                        class="fas fa-chevron-left"></i></button>
+                <button class="carousel-control next-product" aria-label="Siguiente Producto"><i
+                        class="fas fa-chevron-right"></i></button>
             </div>
         </section>
 
         <section class="section-padded bg-light">
             <h2 class="section-title">Navega por Categorías</h2>
             <div class="brands-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
-                
-                <div th:if="${#lists.isEmpty(categoriasPrincipales)}" style="text-align: center; width: 100%; padding: 20px;">
+
+                <div th:if="${#lists.isEmpty(categoriasPrincipales)}"
+                    style="text-align: center; width: 100%; padding: 20px;">
                     <p>No hay categorías configuradas.</p>
                 </div>
-                
-                <a th:each="categoria : ${categoriasPrincipales}" th:href="@{/productos(categoriaId=${categoria.id})}" class="brand-item">
-                    <img th:src="@{/images/categorias/{img}(img=${categoria.imagenLogo ?: 'placeholder.png'})}" th:alt="${categoria.nombre}" style="filter: none;">
+
+                <a th:each="categoria : ${categoriasPrincipales}" th:href="@{/productos(categoriaId=${categoria.id})}"
+                    class="brand-item">
+                    <img th:src="@{/images/categorias/{img}(img=${categoria.imagenLogo ?: 'placeholder.png'})}"
+                        th:alt="${categoria.nombre}" style="filter: none;">
                     <p style="margin-top: 10px; font-weight: bold;" th:text="${categoria.nombre}"></p>
                 </a>
             </div>
         </section>
-        
+
+        <section class="section-padded promo-categorias" th:if="${!#lists.isEmpty(bannersCategoriaPromo)}">
+            <div th:with="banner=${bannersCategoriaPromo[0]}" class="promo-banner">
+                <a th:href="${banner.enlaceDestino}">
+                    <img th:src="@{/uploads/banners/{img}(img=${banner.imagen})}" th:alt="${banner.titulo}">
+                </a>
+            </div>
+        </section>
         <section class="section-padded">
             <h2 class="section-title">Nuestras Marcas Exclusivas</h2>
             <div class="brands-grid">
-                 
-                <div th:if="${#lists.isEmpty(marcasPrincipales)}" style="text-align: center; width: 100%; padding: 20px;">
+
+                <div th:if="${#lists.isEmpty(marcasPrincipales)}"
+                    style="text-align: center; width: 100%; padding: 20px;">
                     <p>No hay marcas configuradas.</p>
                 </div>
-                 
-                <a th:href="@{/productos(marcaId=${marca.id})}" th:each="marca : ${marcasPrincipales}" class="brand-item">
-                    <img th:src="@{/images/marcas/{logo}(logo=${marca.logo ?: 'placeholder.png'})}" th:alt="${marca.nombre}">
+
+                <a th:href="@{/productos(marcaId=${marca.id})}" th:each="marca : ${marcasPrincipales}"
+                    class="brand-item">
+                    <img th:src="@{/images/marcas/{logo}(logo=${marca.logo ?: 'placeholder.png'})}"
+                        th:alt="${marca.nombre}">
                 </a>
             </div>
         </section>
 
+        <section class="section-padded promo-marcas" th:if="${!#lists.isEmpty(bannersMarcaPromo)}">
+            <div th:with="banner=${bannersMarcaPromo[0]}" class="promo-banner">
+                <a th:href="${banner.enlaceDestino}">
+                    <img th:src="@{/uploads/banners/{img}(img=${banner.imagen})}" th:alt="${banner.titulo}">
+                </a>
+            </div>
+        </section>
     </main>
 
-    <div th:replace="~{fragments/footer :: main-footer}"></div> 
-    
+    <div th:replace="~{fragments/footer :: main-footer}"></div>
+
     <script th:src="@{/js/main.js}"></script>
 
     <script>
@@ -98,7 +139,7 @@
 
             if (toggleElement && dropdown) {
                 toggleElement.addEventListener('click', (e) => {
-                    e.stopPropagation(); 
+                    e.stopPropagation();
                     dropdown.classList.toggle('hidden');
                 });
 
@@ -111,4 +152,5 @@
         });
     </script>
 </body>
+
 </html>

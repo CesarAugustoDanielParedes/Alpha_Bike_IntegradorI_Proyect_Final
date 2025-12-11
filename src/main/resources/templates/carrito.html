@@ -1,18 +1,159 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>Tu Carrito | AlphaBike</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}"> </head>
-<body>
-    <div class="container">
-        <h2>Tu Carrito de Compras</h2>
 
-        <div th:if="${items.isEmpty()}" class="alert alert-info">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-attachment: fixed;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 60px auto;
+            background: black;
+            backdrop-filter: blur(3px);
+            padding: 35px 45px;
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #c23616;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .alert {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        table thead {
+            background: #c23616;
+            color: white;
+            font-size: 17px;
+        }
+
+        table th,
+        table td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        table tr:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        tfoot td {
+            font-size: 20px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.10);
+        }
+
+        .btn {
+            padding: 12px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.25s ease;
+            display: inline-block;
+        }
+
+        .btn-danger {
+            background: #e84118;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c23616;
+        }
+
+        .btn-success {
+            background: #44bd32;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #2c9c22;
+        }
+
+        .btn-secondary {
+            background: #576574;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #404b50;
+        }
+
+        .actions {
+            margin-top: 35px;
+            text-align: center;
+        }
+
+        .actions a {
+            margin: 0 12px;
+        }
+    </style>
+</head>
+
+<body th:style="'background: url(' + @{/images/media/accesorios1.jpg} + ') no-repeat center center/cover;'"
+    style="position: relative; min-height: 100vh; background-attachment: fixed;">
+
+    <div style="
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(2px);
+    z-index: 0;
+"></div>
+
+
+    <div class="container">
+
+        <h2>🛒 Tu Carrito de Compras</h2>
+
+        <!-- CARRO VACÍO -->
+        <div th:if="${items.isEmpty()}" class="alert">
             Tu carrito está vacío. ¡Añade algunas bicicletas!
+            <a th:href="@{/productos}" class="link-register">Volver a la Tienda</a>
         </div>
 
-        <table th:unless="${items.isEmpty()}" class="table">
+        <!-- CARRO CON PRODUCTOS -->
+        <table th:unless="${items.isEmpty()}">
             <thead>
                 <tr>
                     <th>Producto</th>
@@ -23,6 +164,7 @@
                     <th>Acciones</th>
                 </tr>
             </thead>
+
             <tbody>
                 <tr th:each="item : ${items}">
                     <td th:text="${item.producto.nombre}"></td>
@@ -35,19 +177,24 @@
                     </td>
                 </tr>
             </tbody>
+
             <tfoot>
                 <tr>
-                    <td colspan="4" style="text-align: right;"><strong>TOTAL:</strong></td>
+                    <td colspan="4" style="text-align: right;">TOTAL:</td>
                     <td th:text="${#numbers.formatCurrency(total)}"></td>
                     <td></td>
                 </tr>
             </tfoot>
         </table>
 
-        <div th:unless="${items.isEmpty()}" style="margin-top: 20px;">
+        <!-- BOTONES -->
+        <div class="actions" th:unless="${items.isEmpty()}">
             <a th:href="@{/carrito/checkout}" class="btn btn-success">Proceder al Pago</a>
-            <a th:href="@{/}" class="btn btn-secondary">Continuar Comprando</a>
+            <a th:href="@{/productos}" class="btn btn-secondary">Seguir Comprando</a>
         </div>
+
     </div>
+
 </body>
+
 </html>

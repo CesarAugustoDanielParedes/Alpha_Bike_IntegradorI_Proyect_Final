@@ -13,6 +13,9 @@
         <a th:href="@{/}">Inicio</a>
         <a th:href="@{/productos}">Productos</a>
         <a th:href="@{/contacto}">Contacto</a>
+        <a th:href="@{/nosotros}">Nosotros</a>
+        
+
         <a th:href="@{/admin/panel}" sec:authorize="hasRole('ADMIN')">Panel Admin</a>
     </nav>
 
@@ -35,7 +38,8 @@
                     <span class="usuario-nombre" th:text="${userEmail}">user@email.com</span>
                     
                     <div id="userDropdown" class="dropdown hidden">
-                        <a th:href="@{/perfil}">Información de Perfil</a>
+                        <a th:href="@{/cliente/perfil}">Información de Perfil</a> 
+                        
                         <form th:action="@{/logout}" method="post" style="margin: 0;">
                             <button type="submit">Cerrar Sesión</button>
                         </form>
